@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Say it aloud: speaking practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f8;--card:#fff;--ink:#1a2140;--mute:#5d6584;--line:#d3d8ec;--acc:#3a4fd7;--accink:#fff;--rec:#d92f3a;--soft:#e4e8fa;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141933;--card:#1e2447;--ink:#eceffd;--mute:#a4abcc;--line:#343c6b;--acc:#8c9bff;--accink:#12163a;--rec:#ff7a80;--soft:#29306a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141933;--card:#1e2447;--ink:#eceffd;--mute:#a4abcc;--line:#343c6b;--acc:#8c9bff;--accink:#12163a;--rec:#ff7a80;--soft:#29306a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+h1,h2{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:2.4rem;font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.15rem;font-weight:500;margin:28px 0 10px}
+.lead,.mute{color:var(--mute)}
+.lead{margin:8px 0 0;max-width:46ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.95rem;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:600}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--mute)}
+select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:13px 22px;font-weight:600;background:var(--acc);color:var(--accink)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tag{margin:0;color:var(--mute);font-size:.9rem}
+#prompt{font-size:1.9rem;font-weight:700;letter-spacing:-.01em;margin:6px 0 8px}
+.dial{position:relative;width:176px;height:176px;margin:22px auto 6px}
+.dial svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dial circle{fill:none;stroke-width:9}
+.track{stroke:var(--soft)}
+#ring{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:0}
+.speaking #ring{stroke:var(--rec)}
+.dial .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#time{font:700 2.3rem "Bricolage Grotesque",Figtree,sans-serif;font-variant-numeric:tabular-nums}
+#phase{font-size:.9rem;color:var(--mute);display:flex;align-items:center;gap:6px}
+.speaking #phase::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--rec)}
+@media (prefers-reduced-motion:no-preference){.speaking #phase::before{animation:p 1.2s ease-in-out infinite}@keyframes p{50%{opacity:.25}}}
+.center{text-align:center}
+.center .btns{justify-content:center}
+audio{width:100%;margin-top:6px}
+.box{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:.95rem;margin-top:8px}
+.checks label{flex-direction:row;align-items:center;gap:10px;color:var(--ink);font-size:1rem;padding:5px 0}
+.checks input{width:20px;height:20px;accent-color:var(--acc)}
+.small{font-size:.85rem}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score b{font:700 3.4rem/1 "Bricolage Grotesque",Figtree,system-ui,sans-serif}
+.bars{margin:14px 0}
+.bar{display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:.92rem;margin:10px 0}
+.bar i{grid-column:1/3;height:7px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar i em{display:block;height:100%;background:var(--acc)}
+.fb ul{margin:6px 0 0;padding-left:20px}
+.fb li{margin:6px 0}
+.cap{font-size:.95rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:20px 0 10px}
+.gi{border-left:3px solid var(--acc);padding:2px 0 2px 12px;margin:12px 0}
+.gi del{color:var(--rec)}
+.gi ins{text-decoration:none;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Say it aloud</h1>
+  <p class="lead">Pick the topics you want to practise, get a prompt, speak for a minute or two, then listen back to yourself.</p>
+</header>
+
+<section id="setup" class="card">
+  <h2 style="margin-top:0">Topics</h2>
+  <div id="topics" class="chips"></div>
+  <h2>Timing</h2>
+  <div class="row">
+    <label>Preparation<select id="prep"><option value="0">None</option><option value="30" selected>30 seconds</option><option value="60">1 minute</option></select></label>
+    <label>Speaking time<select id="dur"><option value="60">1 minute</option><option value="90">1.5 minutes</option><option value="120" selected>2 minutes</option><option value="180">3 minutes</option></select></label>
+  </div>
+  <div class="btns"><button id="start" class="btn">Get a prompt</button></div>
+  <p id="stats" class="mute small"></p>
+</section>
+
+<section id="session" class="card center" hidden>
+  <p id="tag" class="tag"></p>
+  <h2 id="prompt"></h2>
+  <p class="mute small" style="margin:0">Cover what, why, and one real example.</p>
+  <div class="dial">
+    <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="54"/><circle id="ring" cx="60" cy="60" r="54"/></svg>
+    <div class="mid"><div id="time" aria-live="off">0:30</div><div id="phase">Prepare</div></div>
+  </div>
+  <p id="nomic" class="box small" hidden>Microphone not available here, so this is a timed practice without recording. Allow microphone access, or open the page in a full browser tab, to record.</p>
+  <div class="btns">
+    <button id="act" class="btn"></button>
+    <button id="swap" class="btn ghost">Different prompt</button>
+    <button id="quit" class="btn ghost">End</button>
+  </div>
+</section>
+
+<section id="review" class="card" hidden>
+  <h2 style="margin-top:0">Listen back</h2>
+  <p id="rprompt" class="mute" style="margin:0"></p>
+  <audio id="audio" controls hidden></audio>
+  <div id="gram" class="fb" hidden></div>
+  <div id="fb" class="fb" hidden></div>
+  <div id="ideas" class="fb"></div>
+  <div id="trwrap" hidden>
+    <h2>What the browser heard</h2>
+    <div id="tr" class="box"></div>
+    <p id="pace" class="small mute"></p>
+    <p class="small mute">Automatic transcripts make mistakes. Use this to spot gaps and repeated words, not to judge pronunciation.</p>
+  </div>
+  <h2>Self-check</h2>
+  <div class="checks">
+    <label><input type="checkbox"> I answered the question</label>
+    <label><input type="checkbox"> I gave a reason and an example</label>
+    <label><input type="checkbox"> I kept going without long pauses</label>
+  </div>
+  <div class="btns">
+    <button id="next" class="btn">Another prompt</button>
+    <button id="same" class="btn ghost">Try this prompt again</button>
+    <button id="change" class="btn ghost">Change topics</button>
+  </div>
+</section>
+</main>
+
+<script>
+const T={
+"Daily life":[
+["Describe your usual morning routine.",["Say what time you wake up and what you do first|wake,alarm,get up","Describe breakfast or coffee and why it matters to you|breakfast,coffee,tea","Explain what you would change about your mornings|would change,wish,improve"]],
+["Talk about a meal you enjoy cooking or eating.",["Name the dish and who taught you or first served it to you|recipe,grandmother,learned","Describe the smell, taste and texture|taste,smell,flavour,spicy,crisp","Say when you have it and who you share it with|weekend,share,together"]],
+["Describe your neighbourhood and what you like about it.",["Mention shops, parks or transport nearby|park,shop,bus,train,cafe","Describe the people and the atmosphere|neighbour,quiet,friendly,atmosphere","Name one thing you would improve|improve,would change,missing"]],
+["What do you do to relax after a busy day?",["Walk through your routine step by step|first,after that,finally","Explain why it helps you switch off|helps,calm,switch off,stress","Compare it with something less healthy you used to do|used to,instead,before"]],
+["Describe a place at home where you feel comfortable.",["Describe what you can see, hear and smell there|window,light,smell,hear","Say what you usually do there|read,watch,sleep,relax","Explain how it makes you feel and why|feel,calm,safe,cosy"]]],
+"Work & study":[
+["Describe a job you would like to have.",["Say what a normal day in the job would involve|every day,tasks,responsib","Name the skills or training you would need|skills,degree,training,qualif","Explain why it suits your personality or goals|suit,passion,goal"]],
+["Talk about a skill you learned recently.",["Say how you learned it: a course, videos or a person|course,video,online,teacher","Describe a difficulty and how you got past it|difficult,struggle,mistake","Explain how you plan to use the skill next|plan to,future,next"]],
+["How do you stay focused when you have a lot to do?",["Give a concrete habit such as a to-do list or a timer|list,timer,schedule","Say what distracts you most|distract,notification,phone","Describe how you recover after losing focus|break,restart,walk"]],
+["Describe a teacher or boss who influenced you.",["Say how you met and how long you worked with them|met,years,classes","Tell one specific moment when they helped you|advice,helped,encourag","Explain what you learned from them|taught,lesson,learned"]],
+["Is it better to work from home or in an office?",["Give the benefits of working from home, such as saving the commute|commut,flexib,save","Give the benefits of the office, such as teamwork|colleague,team,collaborat","State your own choice, or a mix such as hybrid|hybrid,balance,prefer"]]],
+"Travel":[
+["Describe a trip you remember well.",["Say where you went, when and who with|summer,year,with my","Describe one moment you can picture clearly|picture,view,sunset,morning","Explain why the trip stayed with you|never forget,special,changed"]],
+["Talk about a place you would like to visit and why.",["Say what you already know about it|heard,read,seen","Name two things you would do there|visit,explore,try","Explain what has stopped you going so far|afford,expensive,no time,busy"]],
+["What makes a good travel companion?",["Name qualities such as flexibility, patience and humour|flexib,patien,humour,relaxed","Give an example of a trip with a poor companion|argue,annoy,bad experience","Say whether you prefer to travel alone|alone,solo"]],
+["Describe a time your plans changed while travelling.",["Explain what you had planned and what went wrong|cancel,delay,missed,lost","Describe how you reacted at the time|stress,panic,angry,calm","Say what the change taught you|learned,next time,lesson"]],
+["City break or countryside holiday? Explain your choice.",["Describe what a city break offers: food, museums, shopping|museum,shopping,restaurant,culture","Describe what the countryside offers: quiet, nature, walks|nature,quiet,walk,fresh air","Give your final choice with one clear reason|prefer,choose,overall"]]],
+"Technology":[
+["Describe an app or gadget you use every day.",["Say what you use it for and how often|every day,hours,times","Explain what life would be like without it|without,miss,couldn","Mention one downside such as distraction or cost|downside,distract,expensive,battery"]],
+["How has technology changed the way people learn?",["Give an example such as online courses or videos|online,video,course","Mention a downside such as distraction or copying|distract,copy,attention","Compare with how people learned before|used to,library,textbook"]],
+["Talk about a time technology let you down.",["Say what failed and when|crash,broke,failed,froze","Describe what it cost you in time, money or stress|lost,deadline,stress","Explain what you do differently now|backup,since then,now i"]],
+["Should children have smartphones?",["Give one reason in favour, such as safety or contact|safety,contact,emergency","Give one reason against, such as sleep or screen time|sleep,screen,addict,bully","Suggest a rule such as an age or a time limit|age,limit,rule,supervis"]],
+["What will everyday life look like in twenty years?",["Predict one change at home or at work|robot,automat,ai,remote","Mention transport or health|electric,self-driving,health,medic","Say whether the change will be good and why|hope,worry,risk,benefit"]]],
+"Health":[
+["Describe how you keep fit.",["Say what exercise you do and how often|gym,run,walk,times a week","Mention food and sleep as well as exercise|diet,sleep,water","Explain what motivates you|motivat,energy,goal"]],
+["Talk about a healthy habit you want to build.",["Name the habit and why you want it|habit,want to","Explain what makes it hard|hard,tired,busy","Describe a small first step you could take|small,first step,start"]],
+["Why do some people find it hard to get enough sleep?",["Mention screens, caffeine or late work|screen,phone,caffeine,coffee","Describe how tiredness affects the next day|tired,mood,concentrat","Suggest a fix such as a fixed bedtime|bedtime,routine,schedule"]],
+["Describe a sport you enjoy playing or watching.",["Name the sport and how you got into it|started,since,child","Describe the atmosphere or one key moment|crowd,match,goal,atmosphere","Say what it gives you: fun, friends or fitness|friends,fun,fit"]],
+["How can people reduce stress?",["Offer two practical methods such as walking or talking to someone|walk,talk,music,breath","Explain where stress comes from, such as work or exams|pressure,deadline,exam","Describe what works for you personally|personally,works for me"]]],
+"People & stories":[
+["Tell a story about a time you helped someone.",["Set the scene: who, where and what the problem was|problem,needed,stuck","Say exactly what you did|gave,drove,carried,offered","Describe how you both felt afterwards|thank,proud,happy,relieved"]],
+["Describe a person you admire.",["Say who they are and how you know them|my mother,my father,my friend,my teacher","Tell one story that shows their character|once,remember when,one day","Explain how they have influenced you|influence,inspire,learned"]],
+["Talk about a memorable celebration.",["Say what was celebrated and who came|birthday,wedding,guests","Describe the food, music or decorations|cake,music,dance,decorat","Explain why you still remember it|remember,special,unforgettable"]],
+["Describe a difficult decision you had to make.",["Explain the options you had|option,choice,either","Describe how you decided and who you asked|advice,asked,pros and cons","Say whether you would choose the same today|regret,again,today"]],
+["Tell a story about something funny that happened to you.",["Set the scene with where you were and who with|where,with my,friend","Build slowly to the funny moment|suddenly,and then,out of nowhere","Say how people reacted and how you laugh about it now|laugh,reacted,still"]]],
+"Opinions":[
+["Do cities need more green spaces?",["Give a health benefit such as exercise or fresh air|health,exercise,fresh air,mental","Mention the argument against, such as housing or cost|housing,cost,land","Give an example from a city you know|my city,near"]],
+["Is social media good for friendships?",["Say how it helps people keep in touch|keep in touch,distance,abroad","Say how it can lead to comparison or shallow contact|compar,shallow,lonely,fake","Finish with a balanced conclusion|depends,balance,overall"]],
+["Should public transport be free?",["Argue the benefits: fewer cars and fairer access|cars,pollution,afford,fair","Raise the funding question of who pays|pay,tax,fund","Suggest an alternative such as cheaper fares|cheaper,discount,fare"]],
+["Is it important to learn about history?",["Explain what we learn from past mistakes|mistake,repeat,learn from","Link history to identity or culture|identity,culture,roots","Give one example of a historical event|war,revolution,century"]],
+["Do people learn more from books or from films?",["Compare imagination in books with visuals in films|imagin,visual,picture","Mention time and effort, such as a two-hour film|hours,quick,long","Give a book or film that stayed with you|novel,documentary,watched,read"]]]
+};
+const $=id=>document.getElementById(id),C=339.3;
+let target=120;
+let sel=new Set(["Daily life"]),cur=null,timer=null,rec=null,chunks=[],stream=null,recog=null,micP=null,transcript="",startedAt=0,speaking=false,secs=0,used=new Set(),url=null,hasSR=false;
+const log=()=>{try{return JSON.parse(localStorage.getItem("speak-log")||"[]")}catch(e){return[]}};
+const saveLog=a=>{try{localStorage.setItem("speak-log",JSON.stringify(a.slice(-200)))}catch(e){}};
+function stats(){const l=log();$("stats").textContent=l.length?`You have finished ${l.length} ${l.length==1?"session":"sessions"}, ${Math.round(l.reduce((s,x)=>s+x.sec,0)/60)} minutes of speaking in total.`+avg():"Your finished sessions are counted here, on this device only."}
+function chips(){const el=$("topics");el.innerHTML="";Object.keys(T).forEach(k=>{const b=document.createElement("button");b.className="chip";b.textContent=k;b.setAttribute("aria-pressed",sel.has(k));b.onclick=()=>{sel.has(k)?sel.delete(k):sel.add(k);b.setAttribute("aria-pressed",sel.has(k));$("start").disabled=!sel.size};el.appendChild(b)})}
+function show(v){["setup","session","review"].forEach(s=>$(s).hidden=s!==v)}
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function dial(left,total){$("time").textContent=fmt(left);$("ring").style.strokeDashoffset=C*(1-Math.max(0,left)/total)}
+function run(total,end){clearInterval(timer);const t0=Date.now();const tick=()=>{const left=total-(Date.now()-t0)/1000;dial(left,total);if(left<=0){clearInterval(timer);end()}};tick();timer=setInterval(tick,200)}
+function pick(){let pool=[];sel.forEach(k=>T[k].forEach(p=>pool.push([k,p[0],p[1]])));let fresh=pool.filter(x=>!used.has(x[1]));if(!fresh.length){used.clear();fresh=pool}cur=fresh[Math.floor(Math.random()*fresh.length)];used.add(cur[1])}
+function release(){clearInterval(timer);speaking=false;if(recog){recog.onend=null;try{recog.stop()}catch(e){}}try{rec&&rec.state!=="inactive"&&(rec.onstop=null,rec.stop())}catch(e){}stream&&stream.getTracks().forEach(t=>t.stop());stream=null}
+function begin(newPrompt){
+  release();if(newPrompt)pick();
+  $("tag").textContent=cur[0];$("prompt").textContent=cur[1];
+  $("session").classList.remove("speaking");$("nomic").hidden=true;show("session");
+  micP=(async()=>{try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){stream=null}})();
+  const prep=+$("prep").value;
+  if(prep>0){$("phase").textContent="Prepare";$("act").textContent="Start speaking now";$("act").onclick=speak;$("swap").hidden=false;dial(prep,prep);run(prep,speak)}
+  else speak();
+}
+async function speak(){
+  clearInterval(timer);if(speaking)return;speaking=true;
+  $("session").classList.add("speaking");$("phase").textContent="Speaking";$("act").textContent="Finish";$("act").onclick=finish;$("swap").hidden=true;
+  const total=+$("dur").value;target=total;dial(total,total);
+  await micP;chunks=[];transcript="";hasSR=false;startedAt=Date.now();
+  if(!stream)$("nomic").hidden=false;
+  if(stream&&window.MediaRecorder){try{rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);rec.start()}catch(e){rec=null}}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR&&stream){try{recog=new SR();hasSR=true;recog.lang="en-US";recog.continuous=true;recog.interimResults=false;
+    recog.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)if(e.results[i].isFinal)transcript+=e.results[i][0].transcript+" "};
+    recog.onend=()=>{if(speaking){try{recog.start()}catch(x){}}else trans(true)};recog.start()}catch(e){recog=null;hasSR=false}}
+  startedAt=Date.now();run(total,finish);
+}
+function finish(){
+  if(!speaking)return;speaking=false;clearInterval(timer);
+  secs=Math.round((Date.now()-startedAt)/1000);
+  const l=log();l.push({t:Date.now(),topic:cur[0],sec:secs});saveLog(l);
+  $("rprompt").textContent=cur[1];$("trwrap").hidden=!hasSR;$("fb").hidden=true;$("gram").hidden=true;ideas();trans(!hasSR);
+  const go=()=>{if(url)URL.revokeObjectURL(url);url=chunks.length?URL.createObjectURL(new Blob(chunks,{type:(rec&&rec.mimeType)||"audio/webm"})):null;const a=$("audio");a.hidden=!url;a.src=url||""};
+  if(rec&&rec.state!=="inactive"){rec.onstop=()=>{go();stream&&stream.getTracks().forEach(t=>t.stop())};rec.stop()}else{go();stream&&stream.getTracks().forEach(t=>t.stop())}
+  try{recog&&recog.stop()}catch(e){}
+  document.querySelectorAll(".checks input").forEach(c=>c.checked=false);
+  show("review");
+}
+const FIL=["um","uh","er","erm","you know","i mean","basically","literally","sort of","kind of","so yeah"];
+const CON={"a reason":["because","since","as a result","therefore","so that","that is why"],"an example":["for example","for instance","such as","when i was","last year","one day"],"a contrast":["however","although","but","while","on the other hand","whereas","even though"],"an order":["first","firstly","then","after that","next","finally","in the end","later"],"your opinion":["i think","i believe","in my opinion","personally","i feel","for me"]};
+const EX={"a reason":"“because…” or “that is why…”","an example":"“for example…” or “last year…”","a contrast":"“however…” or “on the other hand…”","an order":"“first… then… finally…”","your opinion":"“I think…” or “personally…”"};
+const STOP=new Set("the and but for with that this have has had not just very really there then than they them their about from what when were been are was you your our can will would could should which who how why also into some more".split(" "));
+const cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
+const cnt=(t,p)=>(t.match(new RegExp("\\b"+p+"\\b","g"))||[]).length;
+function avg(){const s=log().filter(x=>x.score);return s.length?` Your average score is ${Math.round(s.reduce((a,x)=>a+x.score,0)/s.length)} out of 100.`:""}
+function ideas(){
+  const t=transcript.toLowerCase(),open=(cur[2]||[]).map(s=>s.split("|")).filter(([x,k])=>!k.split(",").some(w=>new RegExp("\\b"+w.trim()).test(t)));
+  $("ideas").innerHTML=`<h2>More you could say on this topic</h2><ul>${open.map(([x])=>`<li>${x}</li>`).join("")||"<li>You touched on every idea we had for this prompt. Try a harder prompt next.</li>"}</ul>`;
+}
+const B={went:"go",came:"come",saw:"see",ate:"eat",took:"take",gave:"give",made:"make",found:"find",got:"get",had:"have",said:"say",knew:"know",thought:"think",bought:"buy",told:"tell",felt:"feel",wrote:"write",began:"begin",ran:"run",spoke:"speak",goes:"go",does:"do",has:"have",makes:"make",takes:"take",gets:"get",comes:"come",did:"do",going:"go",is:"be",are:"be",was:"be",were:"be"};
+const PP={went:"gone",saw:"seen",ate:"eaten",took:"taken",gave:"given",did:"done",wrote:"written",began:"begun",ran:"run",spoke:"spoken",knew:"known",came:"come"};
+const s3=v=>({go:"goes",do:"does",have:"has"})[v]||(/[^aeiou]y$/.test(v)?v.slice(0,-1)+"ies":v+"s");
+const LC=x=>x.toLowerCase(),RX=p=>new RegExp(p,"gi");
+const AUX="does|did|do|can|could|will|would|should|shall|may|might|must|let|make|made|help|watch|see|saw|hear|get|got",DET="the|a|this|that|my|his|her|their|our|your";
+const V3="go|do|have|want|like|need|think|know|say|make|take|get|come|see|work|play|live|love|eat|use|try|help|feel|look|tell|give|find|start|enjoy|prefer|believe";
+const GR=[
+[RX("\\b(?:("+AUX+")\\s+)?(he|she|it)\\s+("+V3+")\\b"),m=>m[1]?null:m[2]+" "+s3(LC(m[3])),"After he, she or it, the present-tense verb takes -s."],
+[RX("\\b(he|she|it)\\s+don['’]t\\b"),m=>m[1]+" doesn’t","Use “doesn’t” after he, she or it."],
+[RX("\\b(i|you|we|they)\\s+(goes|does|has|wants|likes|needs|thinks|knows|says|makes|takes|gets|comes|sees|works|plays|lives|loves|eats|uses)\\b"),m=>m[1]+" "+(B[LC(m[2])]||m[2].slice(0,-1)),"After I, you, we or they, use the verb without -s."],
+[RX("\\bi\\s+(is|are)\\b"),()=>"I am","Use “I am”."],
+[RX("\\b(he|she|it)\\s+(are|am)\\b"),m=>m[1]+" is","Use “is” after he, she or it."],
+[RX("\\b(you|we|they)\\s+(is|am|was)\\b"),m=>m[1]+(LC(m[2])=="was"?" were":" are"),"Match the verb “to be” to the subject: you, we and they take “are” or “were”."],
+[RX("\\bi(?:['’]m|\\s+am)\\s+agree\\b"),()=>"I agree","“Agree” is already a verb, so you don’t need “am”."],
+[RX("\\bmore\\s+(better|easier|bigger|faster|cheaper|higher|worse|harder|happier|smaller|older|stronger|good|bad)\\b"),m=>({good:"better",bad:"worse"})[LC(m[1])]||m[1],"Don’t add “more” to a word that is already a comparative."],
+[RX("\\bmost\\s+(best|easiest|biggest|fastest|cheapest|highest|worst|hardest|happiest|smallest|oldest|strongest)\\b"),m=>m[1],"Don’t add “most” to a word that is already a superlative."],
+[RX("\\ba\\s+([aeiou]\\w*)"),m=>/^(uni|use|usu|uti|eu|one|once|ubi|ura|ukr)/i.test(m[1])?null:"an "+m[1],"Use “an” before a vowel sound."],
+[RX("\\ban\\s+([bcdfgjklmnpqrstvwxyz]\\w{3,})"),m=>"a "+m[1],"Use “a” before a consonant sound."],
+[RX("\\b(informations|advices|furnitures|equipments|knowledges|homeworks|luggages|peoples|childs|womans)\\b"),m=>({informations:"information",advices:"advice",furnitures:"furniture",equipments:"equipment",knowledges:"knowledge",homeworks:"homework",luggages:"luggage",peoples:"people",childs:"children",womans:"women"})[LC(m[1])],"This noun doesn’t take -s in this form."],
+[RX("\\bmuch\\s+(people|friends|things|books|cars|students|times|problems|ideas|places|countries|hours)\\b"),m=>"many "+m[1],"Use “many” with things you can count."],
+[RX("\\bmany\\s+(water|money|time|information|traffic|homework|food|work|advice)\\b"),m=>"much "+m[1],"Use “much” with things you can’t count."],
+[RX("\\b(did|didn['’]t|does|doesn['’]t|do|don['’]t)\\s+(?:(?:i|you|he|she|it|we|they)\\s+)?(went|came|saw|ate|took|gave|made|found|got|had|said|knew|thought|bought|told|felt|wrote|began|ran|spoke)\\b"),m=>m[0].replace(RX(m[2]+"$"),B[LC(m[2])]),"After did, do or does, use the base form of the verb."],
+[RX("\\b(can|could|would|should|must|might)\\s+to\\b"),m=>m[1],"Don’t use “to” after a modal verb."],
+[RX("\\b(?:("+DET+")\\s+)?(can|could|will|would|should|must|might)\\s+(goes|went|going|does|has|makes|takes|gets|comes|gave|took|saw|ate|had|did|is|are|was|were)\\b"),m=>m[1]?null:m[2]+" "+B[LC(m[3])],"After can, will, should and similar words, use the base verb."],
+[RX("\\b(have|has|had)\\s+(went|came|saw|ate|took|gave|did|wrote|began|ran|spoke|knew)\\b"),m=>m[1]+" "+PP[LC(m[2])],"After have, has or had, use the past participle."],
+[RX("\\bdepend\\w*\\s+of\\b"),m=>m[0].replace(/of$/i,"on"),"Say “depend on”."],
+[RX("\\bdiscuss\\w*\\s+about\\b"),m=>m[0].replace(/\s+about$/i,""),"“Discuss” doesn’t need “about”."],
+[RX("\\blisten\\s+(music|radio|podcasts?)\\b"),m=>"listen to "+m[1],"Say “listen to”."],
+[RX("\\bmarried\\s+with\\b"),()=>"married to","Say “married to”."],
+[RX("\\bexplain\\s+me\\b"),()=>"explain to me","Say “explain to me”."],
+[RX("\\b(go|goes|went|going)\\s+to\\s+home\\b"),m=>m[1]+" home","Say “go home”, without “to”."],
+[RX("\\bsince\\s+(\\d{1,2}|a\\s+few|two|three|four|five|six|seven|eight|nine|ten|several)\\s+(years?|months?|weeks?|days?|hours?)\\b"),m=>"for "+m[1]+" "+m[2],"Use “for” with a length of time and “since” with a starting point."],
+[RX("\\bi\\s+have\\s+(\\d{1,2})\\s+years\\b(?!\\s+(of|in|as|working))"),m=>"I am "+m[1]+" years old","To give your age, say “I am … years old”."],
+[RX("\\bthere\\s+is\\s+(many|several|two|three|four|five|a\\s+few)\\b"),m=>"there are "+m[1],"Use “there are” with plural things."],
+[RX("\\b(don['’]t|didn['’]t|doesn['’]t|can['’]t|won['’]t|haven['’]t)\\s+(?:\\w+\\s+)?(nothing|nobody|nowhere)\\b"),m=>m[0].replace(/(nothing|nobody|nowhere)$/i,x=>({nothing:"anything",nobody:"anybody",nowhere:"anywhere"})[LC(x)]),"Avoid a double negative: use anything, anybody or anywhere after a negative verb."]
+];
+function grammar(text){
+  const out=[],seen=new Set();
+  GR.forEach(([re,f,why])=>{re.lastIndex=0;let m;while((m=re.exec(text))){const r=f(m);if(r==null)continue;const bad=m[0].trim();if(LC(bad)==LC(r)||seen.has(LC(bad)))continue;seen.add(LC(bad));out.push([bad,r,why])}});
+  return out;
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function gramfb(w,fin){
+  const g=$("gram"),head='<h2 class="cap">FEEDBACK</h2>';
+  if(!hasSR){g.innerHTML=head+'<p class="small mute">Grammar feedback needs a transcript, and this browser or setup could not produce one. Open the page in Chrome, Edge or Safari and allow the microphone.</p>';g.hidden=false;return}
+  if(w<5){g.hidden=!fin;g.innerHTML=head+'<p class="small mute">Not enough speech was picked up to check your grammar.</p>';return}
+  const list=grammar(transcript);
+  g.innerHTML=head+(list.length?list.slice(0,8).map(([b,r,y])=>`<div class="gi">You said “<del>${esc(b)}</del>”. Try “<ins>${esc(r)}</ins>”.<br><span class="small mute">${y}</span></div>`).join(""):'<p>No common grammar mistakes found in what the browser heard. Well done.</p>')+'<p class="small mute">This checks about thirty common mistake patterns, so it will miss others. Browsers also tend to tidy up grammar while writing down speech, which can hide a real mistake. Listen back to your recording to catch those.</p>';
+  g.hidden=false;
+}
+function trans(fin){
+  const w=transcript.trim().split(/\s+/).filter(Boolean).length;
+  $("tr").textContent=w?transcript.trim():"No words were picked up. Check your microphone and try again.";
+  $("pace").textContent="";ideas();score(w,fin);gramfb(w,fin);
+}
+function score(w,fin){
+  const f=$("fb");
+  if(!hasSR){f.hidden=false;f.innerHTML='<p class="small mute">A score needs a transcript, and this browser or setup could not produce one. Open the page in Chrome, Edge or Safari and allow the microphone.</p>';return}
+  if(w<5){f.hidden=!fin;f.innerHTML='<p class="small mute">Not enough speech was picked up to give a score. Check your microphone and try again.</p>';return}
+  const t=transcript.toLowerCase().replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim(),ws=t.split(" "),n=ws.length;
+  const wpm=n/Math.max(secs,1)*60,rw=Math.round(wpm),g=new Set(ws).size/Math.sqrt(n);
+  const fil=FIL.reduce((s,x)=>s+cnt(t,x),0)+(t.match(/\b(\w+) \1\b/g)||[]).length,fr=fil/n*100;
+  const hit=Object.keys(CON).filter(k=>CON[k].some(p=>cnt(t,p))),miss=Object.keys(CON).filter(k=>!hit.includes(k));
+  const pp=wpm<110?cl(wpm,50,110):wpm>160?1-cl(wpm,160,230):1,lp=Math.min(1,secs/(.85*target)),vp=cl(g,3,6.5),fp=1-cl(fr,0,8),sp=Math.min(1,hit.length/4);
+  const rows=[["Pace",25,pp],["Time used",20,lp],["Vocabulary",20,vp],["Fillers and repeats",15,fp],["Structure",20,sp]].map(([l,m,p])=>[l,Math.round(m*p),m]);
+  const total=rows.reduce((s,r)=>s+r[1],0);
+  const band=total>=85?"Excellent":total>=70?"Good":total>=55?"Getting there":"Keep practising";
+  const freq={};ws.forEach(x=>{if(x.length>3&&!STOP.has(x))freq[x]=(freq[x]||0)+1});
+  const top=Object.entries(freq).sort((a,b)=>b[1]-a[1])[0],good=[],fix=[];
+  if(wpm<110)fix.push(`Your pace was about ${rw} words per minute, which is slow. Aim for 110 to 160 and link ideas together instead of stopping between them.`);
+  else if(wpm>160)fix.push(`Your pace was about ${rw} words per minute, which is fast. Slow down and pause briefly between ideas.`);
+  else good.push(`Your pace was comfortable, about ${rw} words per minute.`);
+  if(secs<.85*target)fix.push(`You spoke for ${secs} of ${target} seconds. Add a reason or a second example to fill the time.`);else good.push("You used the full speaking time.");
+  if(vp<.5)fix.push("You reused a small set of words. Replace general words such as good, nice or very with more specific ones.");else good.push("You used a good range of vocabulary.");
+  if(top&&top[1]>=4)fix.push(`You said “${top[0]}” ${top[1]} times. Try a different word or a pronoun.`);
+  if(fr>2)fix.push(`There were ${fil} filler words or repeated words. Try a short silent pause instead.`);else good.push("You had very few fillers or repeated words.");
+  if(hit.length)good.push(`You included ${hit.join(", ")}.`);
+  miss.slice(0,2).forEach(k=>fix.push(`Add ${k}, for example ${EX[k]}.`));
+  const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+  f.innerHTML=`<h2 style="margin-top:0">Your score</h2><div class="score"><b>${total}</b><span class="mute">out of 100. Overall: ${band}.</span></div>
+<div class="bars">${rows.map(([l,v,m])=>`<div class="bar"><span>${l}</span><span>${v}/${m}</span><i><em style="width:${v/m*100}%"></em></i></div>`).join("")}</div>
+<h2>What went well</h2><ul>${li(good)||"<li>Keep practising and this list will grow.</li>"}</ul>
+<h2>What to improve or add</h2><ul>${li(fix)||"<li>Nothing stands out. Try a harder topic or a longer time.</li>"}</ul>
+<p class="small mute">This score is a rough guide worked out from the transcript only. It cannot judge pronunciation, grammar or how clear you sounded, and the browser often leaves out “um” and “uh”. Listen back for those.</p>`;
+  f.hidden=false;
+  if(fin){const l=log();if(l.length){l[l.length-1].score=total;saveLog(l)}}
+}
+
+$("start").onclick=()=>{if(sel.size)begin(true)};
+$("swap").onclick=()=>begin(true);
+$("quit").onclick=()=>{release();stats();show("setup")};
+$("next").onclick=()=>begin(true);
+$("same").onclick=()=>begin(false);
+$("change").onclick=()=>{release();stats();show("setup")};
+chips();stats();
+</script>
+</body>
+</html>
